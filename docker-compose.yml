@@ -1,0 +1,38 @@
+services:
+  # Aplicação React (Produção)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: licitia-mvp-app
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+    networks:
+      - licitia-network
+
+  # Aplicação React (Desenvolvimento)
+  app-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: licitia-mvp-dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+    restart: unless-stopped
+    networks:
+      - licitia-network
+    profiles:
+      - dev
+
+networks:
+  licitia-network:
+    driver: bridge
+
+volumes:
+  node_modules:
